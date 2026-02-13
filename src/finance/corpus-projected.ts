@@ -259,8 +259,11 @@ export function generateYearByYearProjection(
     const yearIndex = nYears + y;
     const age = inputs.target_retirement_age + y;
 
+    // Compute return earned on remaining corpus
+    const returnEarned = corpus > 0 ? corpus * postReturn : 0;
+
     // Grow corpus by post-retirement return
-    corpus = corpus * (1 + postReturn);
+    corpus = corpus + returnEarned;
 
     // Withdraw expenses (inflation-adjusted each year)
     if (y > 1) {
@@ -290,6 +293,7 @@ export function generateYearByYearProjection(
         inflows_cumulative: 0,
       },
       annual_expense_withdrawn: withdrawn,
+      return_earned: returnEarned,
       corpus_depleted: isDepleted,
     });
   }

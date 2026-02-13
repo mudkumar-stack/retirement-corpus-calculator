@@ -1,30 +1,541 @@
-@import "tailwindcss";
 @import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap");
+@import "tailwindcss";
 
-@theme {
+/*
+ * Design system: slate/indigo base with semantic financial tokens.
+ * shadcn/ui CSS variables mapped to Tailwind v4 @theme.
+ */
+
+@theme inline {
+  /* ── Fonts ────────────────────────────────────────────── */
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
 
-  --color-accent: #4f46e5;
-  --color-accent-light: #6366f1;
-  --color-accent-dark: #4338ca;
-  --color-surplus: #16a34a;
-  --color-surplus-light: #22c55e;
-  --color-deficit: #dc2626;
-  --color-deficit-light: #ef4444;
-  --color-muted: #94a3b8;
+  /* ── shadcn color tokens (map CSS vars to Tailwind utilities) ── */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* ── Semantic financial tokens ──────────────────────── */
+  --color-surplus: var(--surplus);
+  --color-surplus-light: var(--surplus-light);
+  --color-deficit: var(--deficit);
+  --color-deficit-light: var(--deficit-light);
+
+  /* ── Chart colors ──────────────────────────────────── */
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  /* ── Border radius ─────────────────────────────────── */
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  /* ── Sidebar (shadcn sidebar compat) ───────────────── */
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
 }
+
+/*
+ * Light theme — slate/indigo palette.
+ * All values use oklch for perceptual uniformity.
+ */
+:root {
+  /* Base */
+  --background: oklch(0.984 0.003 247.858);   /* slate-50 */
+  --foreground: oklch(0.129 0.042 264.695);    /* slate-950 */
+
+  /* Card */
+  --card: oklch(1 0 0);                        /* white */
+  --card-foreground: oklch(0.129 0.042 264.695);
+
+  /* Popover */
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.129 0.042 264.695);
+
+  /* Primary — indigo-600 */
+  --primary: oklch(0.457 0.24 277.023);
+  --primary-foreground: oklch(0.985 0.002 247.839);
+
+  /* Secondary — slate-100 */
+  --secondary: oklch(0.968 0.007 264.536);
+  --secondary-foreground: oklch(0.208 0.042 265.755);
+
+  /* Muted — slate-100/slate-500 */
+  --muted: oklch(0.968 0.007 264.536);
+  --muted-foreground: oklch(0.554 0.022 257.417);
+
+  /* Accent — indigo-50/indigo-900 */
+  --accent: oklch(0.962 0.018 272.314);
+  --accent-foreground: oklch(0.257 0.09 281.288);
+
+  /* Destructive — red-600 */
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.985 0.002 247.839);
+
+  /* Borders & inputs */
+  --border: oklch(0.929 0.013 255.508);        /* slate-200 */
+  --input: oklch(0.929 0.013 255.508);
+  --ring: oklch(0.457 0.24 277.023);           /* indigo-600 */
+
+  /* Financial tokens */
+  --surplus: oklch(0.627 0.194 149.214);       /* green-600 */
+  --surplus-light: oklch(0.723 0.219 149.579); /* green-500 */
+  --deficit: oklch(0.577 0.245 27.325);        /* red-600 */
+  --deficit-light: oklch(0.637 0.237 25.331);  /* red-500 */
+
+  /* Chart palette */
+  --chart-1: oklch(0.457 0.24 277.023);        /* indigo-600 */
+  --chart-2: oklch(0.627 0.194 149.214);       /* green-600 */
+  --chart-3: oklch(0.577 0.245 27.325);        /* red-600 */
+  --chart-4: oklch(0.554 0.022 257.417);       /* slate-500 */
+  --chart-5: oklch(0.673 0.182 276.935);       /* indigo-400 */
+
+  /* Radius */
+  --radius: 0.5rem;
+
+  /* Sidebar */
+  --sidebar: oklch(0.984 0.003 247.858);
+  --sidebar-foreground: oklch(0.129 0.042 264.695);
+  --sidebar-primary: oklch(0.457 0.24 277.023);
+  --sidebar-primary-foreground: oklch(0.985 0.002 247.839);
+  --sidebar-accent: oklch(0.962 0.018 272.314);
+  --sidebar-accent-foreground: oklch(0.257 0.09 281.288);
+  --sidebar-border: oklch(0.929 0.013 255.508);
+  --sidebar-ring: oklch(0.457 0.24 277.023);
+}
+
+/* ── Base styles ─────────────────────────────────────────── */
 
 body {
   font-family: var(--font-sans);
-  background-color: #f8fafc;
-  color: #0f172a;
+  background-color: var(--background);
+  color: var(--foreground);
   margin: 0;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
+/* Financial figures: monospace with tabular nums */
 .font-mono-numbers {
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
+}
+
+/* Subtle pulse animation for the calculate button (gentler than default) */
+@keyframes gentle-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.85; }
+}
+
+.animate-gentle-pulse {
+  animation: gentle-pulse 2s ease-in-out infinite;
+}
+
+/* Global border color reset for shadcn components */
+*,
+*::before,
+*::after {
+  border-color: var(--border);
+}
+
+/* ── Report Page Styles ──────────────────────────────────────── */
+
+.report-page {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 2rem 2.5rem;
+  font-family: "Inter", system-ui, sans-serif;
+  color: #1e293b;
+  background: #fff;
+  line-height: 1.7;
+}
+
+.report-header {
+  text-align: center;
+  margin-bottom: 2.5rem;
+  padding-bottom: 2rem;
+  border-bottom: 2px solid #e2e8f0;
+}
+
+.report-header h1 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  margin: 0 0 0.25rem;
+  color: #0f172a;
+}
+
+.report-date {
+  font-size: 0.85rem;
+  color: #64748b;
+  margin: 0 0 1rem;
+}
+
+.report-verdict {
+  display: inline-block;
+  padding: 0.35rem 1.25rem;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin-bottom: 1.5rem;
+}
+
+.report-verdict.surplus {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.report-verdict.deficit {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.report-summary-row {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.report-summary-item {
+  text-align: center;
+}
+
+.report-summary-label {
+  display: block;
+  font-size: 0.8rem;
+  color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.report-summary-value {
+  display: block;
+  font-size: 1.25rem;
+  font-weight: 700;
+  font-family: "JetBrains Mono", monospace;
+  font-variant-numeric: tabular-nums;
+  color: #0f172a;
+}
+
+.report-summary-item.surplus .report-summary-value {
+  color: #16a34a;
+}
+
+.report-summary-item.deficit .report-summary-value {
+  color: #dc2626;
+}
+
+.report-section {
+  margin-bottom: 2.5rem;
+}
+
+.report-section h2 {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0 0 0.75rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.report-section h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #334155;
+  margin: 1.25rem 0 0.5rem;
+}
+
+.report-section p {
+  margin: 0.5rem 0;
+}
+
+.report-section ul {
+  margin: 0.5rem 0;
+  padding-left: 1.5rem;
+}
+
+.report-section li {
+  margin: 0.25rem 0;
+}
+
+.report-explain {
+  background: #f8fafc;
+  border-left: 3px solid #6366f1;
+  padding: 0.75rem 1rem;
+  margin: 1rem 0;
+  font-size: 0.9rem;
+  color: #475569;
+  border-radius: 0 0.375rem 0.375rem 0;
+}
+
+.report-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.75rem 0;
+  font-size: 0.9rem;
+}
+
+.report-table th,
+.report-table td {
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.report-table th {
+  background: #f1f5f9;
+  font-weight: 600;
+  color: #334155;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.report-table td:last-child {
+  font-family: "JetBrains Mono", monospace;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.report-table th:last-child {
+  text-align: right;
+}
+
+.report-total-row td {
+  border-top: 2px solid #cbd5e1;
+  background: #f8fafc;
+}
+
+.report-mono {
+  font-family: "JetBrains Mono", monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.report-calc-step {
+  background: #f1f5f9;
+  padding: 0.5rem 1rem;
+  margin: 0.5rem 0;
+  border-radius: 0.375rem;
+  font-size: 0.9rem;
+  overflow-x: auto;
+}
+
+.report-calc-label {
+  color: #64748b;
+  font-weight: 500;
+}
+
+.report-calc-result {
+  font-weight: 700;
+  color: #0f172a;
+  font-family: "JetBrains Mono", monospace;
+}
+
+.report-formula {
+  margin: 0.75rem 0;
+  padding: 0.75rem 1rem;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.375rem;
+  overflow-x: auto;
+  text-align: center;
+}
+
+.report-gap-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1.25rem;
+  border-radius: 0.5rem;
+  margin: 1rem 0;
+  border: 2px solid;
+}
+
+.report-gap-box.surplus {
+  border-color: #bbf7d0;
+  background: #f0fdf4;
+}
+
+.report-gap-box.deficit {
+  border-color: #fecaca;
+  background: #fef2f2;
+}
+
+.report-gap-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.report-gap-box.surplus .report-gap-label { color: #166534; }
+.report-gap-box.deficit .report-gap-label { color: #991b1b; }
+
+.report-gap-value {
+  font-size: 1.75rem;
+  font-weight: 700;
+  font-family: "JetBrains Mono", monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.report-gap-box.surplus .report-gap-value { color: #16a34a; }
+.report-gap-box.deficit .report-gap-value { color: #dc2626; }
+
+.report-highlight-row {
+  background: #eef2ff !important;
+  font-weight: 600;
+}
+
+.report-depleted-row {
+  background: #fef2f2 !important;
+  color: #991b1b;
+}
+
+.report-year-table td:first-child,
+.report-year-table td:nth-child(2) {
+  font-family: "JetBrains Mono", monospace;
+  text-align: center;
+}
+
+.report-year-table td:nth-child(3) {
+  text-align: center;
+}
+
+.report-year-table td:last-child {
+  font-family: "Inter", sans-serif;
+  font-size: 0.8rem;
+  color: #64748b;
+}
+
+.report-chart-block {
+  margin: 1.5rem 0;
+}
+
+.report-chart-container {
+  height: 350px;
+  margin: 0.75rem 0 1.5rem;
+}
+
+.report-footer {
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 2px solid #e2e8f0;
+  text-align: center;
+  font-size: 0.8rem;
+  color: #94a3b8;
+}
+
+/* ── Print Styles ────────────────────────────────────────────── */
+
+@media print {
+  /* Hide everything except the report */
+  body { background: #fff !important; }
+
+  .report-page {
+    max-width: 100%;
+    padding: 0;
+    font-size: 11pt;
+    line-height: 1.5;
+  }
+
+  .report-chart-container {
+    height: 320px;
+    margin-bottom: 1.5rem;
+    page-break-inside: avoid;
+  }
+
+  .report-chart-block {
+    page-break-inside: avoid;
+    margin: 1rem 0 2rem;
+    page-break-after: auto;
+  }
+
+  /* Allow page breaks WITHIN the charts section — it's too large for one page */
+  .report-section {
+    page-break-before: auto;
+  }
+
+  /* Each individual chart block avoids breaks inside, but breaks between blocks are allowed */
+  .report-section h2 {
+    page-break-after: avoid;
+  }
+
+  .report-section h3 {
+    page-break-after: avoid;
+  }
+
+  /* Force page break before charts section so charts start on a fresh page */
+  .report-section:last-of-type {
+    page-break-before: always;
+  }
+
+  /* Keep explanation text attached to its chart */
+  .report-explain {
+    background: #f8fafc !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    page-break-before: avoid;
+    margin-top: 0.5rem;
+  }
+
+  /* Tables should avoid breaking in the middle */
+  .report-table {
+    page-break-inside: avoid;
+  }
+
+  /* Keep formulas and gap boxes together */
+  .report-formula,
+  .report-calc-step {
+    page-break-inside: avoid;
+  }
+
+  .report-gap-box {
+    page-break-inside: avoid;
+  }
+
+  .report-summary {
+    page-break-inside: avoid;
+  }
+
+  .report-verdict,
+  .report-gap-box,
+  .report-highlight-row,
+  .report-depleted-row,
+  .report-total-row td,
+  .report-table th {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* Footer on its own at the end */
+  .report-footer {
+    page-break-inside: avoid;
+  }
 }

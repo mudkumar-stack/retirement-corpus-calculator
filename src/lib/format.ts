@@ -79,3 +79,35 @@ export function formatPercent(value: number): string {
 export function formatYears(value: number): string {
   return value === 1 ? '1 year' : `${value} years`;
 }
+
+/**
+ * Compact INR format for chart axis labels.
+ * E.g., 10000000 → "1Cr", 500000 → "5L", 50000 → "50K"
+ *
+ * @param value - Number to format
+ * @returns Short formatted string
+ */
+export function formatINRCompact(value: number): string {
+  const abs = Math.abs(value);
+  const sign = value < 0 ? '-' : '';
+
+  if (abs >= 1_00_00_000) {
+    const crores = abs / 1_00_00_000;
+    const str = crores % 1 === 0 ? crores.toFixed(0) : crores.toFixed(1);
+    return `${sign}${str}Cr`;
+  }
+
+  if (abs >= 1_00_000) {
+    const lakhs = abs / 1_00_000;
+    const str = lakhs % 1 === 0 ? lakhs.toFixed(0) : lakhs.toFixed(1);
+    return `${sign}${str}L`;
+  }
+
+  if (abs >= 1_000) {
+    const thousands = abs / 1_000;
+    const str = thousands % 1 === 0 ? thousands.toFixed(0) : thousands.toFixed(1);
+    return `${sign}${str}K`;
+  }
+
+  return `${sign}${abs}`;
+}

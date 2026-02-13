@@ -162,6 +162,8 @@ export interface YearProjectionEntry {
   };
   /** Annual expense withdrawn this year (drawdown phase only) */
   annual_expense_withdrawn?: number;
+  /** Investment return earned this year (drawdown phase only) */
+  return_earned?: number;
   /** Has the corpus been depleted? */
   corpus_depleted: boolean;
 }
